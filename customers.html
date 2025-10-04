@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة النزلاء</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="assets/css/bootstrap.css" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+    window.onload = function()
+    {
+      setTimeout(function () {
+              document.getElementById("loader").style.display = "none"
+
+      },1000);
+    };
+  </script>
+</head>
+
+<body>
+    <div class="" id="loader">
+    <img width="90" src="./assets/12-dots-scale-rotate.svg" alt="">
+
+  </div>
+  <div class="main-wrapper">
+    <nav class="fixed-top">
+      <header class="header d-flex justify-content-between">
+        <div class="right-header d-flex align-items-center gap-4">
+          <div class="logo d-none d-md-block">
+       <a href="/">إدارة فندق النخبة الملكية</a>          </div>
+          <div class="px-3">
+            <a href="#"><i class="fa-solid fa-bars-staggered active-users" id="sidebar-toggle"></i></a>
+          </div>
+          <form action="" class="d-none d-md-block">
+            <input type="text" class="form-control" placeholder="بحث سريع في الفندق ..." />
+          </form>
+        </div>
+        <div class="left-header d-flex align-items-center gap-4 px-3">
+          <div class="icons d-flex gap-4">
+            <a href="" class="position-relative comment"><i class="fa-solid fa-comment"></i></a>
+            <a href="" class="position-relative envelope"><i class="fa-solid fa-envelope"></i></a>
+            <a href="" class="position-relative bell"><i class="fa-solid fa-bell"></i></a>
+            <a href="" class="position-relative heart"><i class="fa-solid fa-heart"></i></a>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/profile1.png" alt="" />
+          </div>
+          <a data-bs-toggle="offcanvas" href="#users-online"><i class="fa-solid fa-bars-staggered active-users"></i></a>
+        </div>
+      </header>
+    </nav>
+    <div class="sidebar" id="sidebar">
+      <div class="profile">
+        <img width="90px" src="./assets/images/profile1.png" alt="" />
+        <h3>عليا عصفور</h3>
+      </div>
+      <ul class="sidebar-ul">
+        <li class="mb-2 active">
+          <i class="fa-solid fa-house fs-5"></i>
+          <a href="/" class="m-r-5">الصفحة الرئيسية</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-bed fs-5"></i>
+          <a href="" class="m-r-5">إدارة الغرف</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-calendar-check fs-5"></i>
+          <a href="" class="m-r-5">الحجوزات </a>
+        </li>
+              <li class="mb-2">
+<i class="fas fa-newspaper fs-5"></i>
+          <a href="./blog.html" class="m-r-5">المستجدات </a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-user-friends fs-5"></i>
+          <a href="./customers.html" class="m-r-5">النزلاء</a>
+        </li>
+       
+        <li class="mb-2">
+          <i class="fas fa-user-tie fs-5"></i>
+          <a href="" class="m-r-5">الموظفون</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-concierge-bell fs-5"></i>
+          <a href="" class="m-r-5">الخدمات الإضافية</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-chart-line fs-5"></i>
+          <a href="" class="m-r-5">التقارير</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-cog fs-5"></i>
+          <a href="" class="m-r-5">الإعدادات</a>
+        </li>
+      </ul>
+    </div>
+    <div class="content p-2" id="content">
+      <div class="inner-content">
+        <div class="container-fluid">
+
+
+          <h4 class="text-center title-customer  ">كافة النزلاء <i class="fas fa-user-friends fs-4 text-white"></i></h4>
+
+          <!-- Button trigger modal -->
+          <button type="button" class="btn btn-primary  my-3 btn-style" data-bs-toggle="modal"
+            data-bs-target="#add-cus">
+            إضافة نزيل جديد
+          </button>
+
+
+          <div class="row">
+
+            <div class="col">
+              <div class="card p-3">
+                <table id="example" class="table table-hover table-striped display">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">اسم النزيل</th>
+                      <th scope="col">الهاتف</th>
+                      <th scope="col">البريد</th>
+                      <th scope="col">الحالة</th>
+                      <th scope="col">الصورة</th>
+                      <th scope="col">العمليات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">1</th>
+                      <td>مراد العيسى</td>
+                      <td>243534436</td>
+                      <td>ahmed@example.com</td>
+                      <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+                      <td>
+                        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                        <div class="dropdown">
+                          <button class="btn e" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">2</th>
+                      <td>سارة محمد</td>
+                      <td>987654321</td>
+                      <td>sara@example.com</td>
+                          <td>
+                        <div style="width:10px; height: 10px;color: red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+
+                      <td>
+                        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+
+                      </td>
+                      <td>
+                             <div class="dropdown">
+                          <button class="btn  " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">3</th>
+                      <td>أحمد خالد</td>
+                      <td>564738291</td>
+                      <td>ahmedk@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                             <div class="dropdown">
+                          <button class="btn" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+	<i class="fa-solid fa-ellipsis-v"></i>
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">4</th>
+                      <td>ليلى سامي</td>
+                      <td>112233445</td>
+                      <td>leila@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                             <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">5</th>
+                      <td>خالد عبد الله</td>
+                      <td>998877665</td>
+                      <td>khaled@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color: red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                   <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">6</th>
+                      <td>فاطمة الزهراء</td>
+                      <td>334455667</td>
+                      <td>fatima@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+       <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">7</th>
+                      <td>يوسف ناصر</td>
+                      <td>223344556</td>
+                      <td>yousef@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+              <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">8</th>
+                      <td>سلمى سعيد</td>
+                      <td>445566778</td>
+                      <td>salma@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">9</th>
+                      <td>علي حسن</td>
+                      <td>556677889</td>
+                      <td>ali@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                        <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">10</th>
+                      <td>نور الهدى</td>
+                      <td>667788990</td>
+                      <td>nour@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                         <div class="dropdown">
+                          <button class="btn  " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">11</th>
+                      <td>ماجد صالح</td>
+                      <td>778899001</td>
+                      <td>majid@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+        <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12</th>
+                      <td>هدى كمال</td>
+                      <td>889900112</td>
+                      <td>huda@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">13</th>
+                      <td>عائشة عبد العزيز</td>
+                      <td>990011223</td>
+                      <td>aisha@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+        <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">14</th>
+                      <td>طارق محمود</td>
+                      <td>101112131</td>
+                      <td>tareq@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                         <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">15</th>
+                      <td>جميلة حسن</td>
+                      <td>121314151</td>
+                      <td>jamila@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">16</th>
+                      <td>سامي يوسف</td>
+                      <td>131415161</td>
+                      <td>sami@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:red;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         غير فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">17</th>
+                      <td>رنا جمال</td>
+                      <td>141516171</td>
+                      <td>rana@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">18</th>
+                      <td>مالك عبد الرحمن</td>
+                      <td>151617181</td>
+                      <td>malek@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">19</th>
+                      <td>رؤى سامي</td>
+                      <td>161718191</td>
+                      <td>roua@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">20</th>
+                      <td>إبراهيم صالح</td>
+                      <td>171819202</td>
+                      <td>ibrahim@example.com</td>
+    <td>
+                        <div style="width:10px; height: 10px;color:green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                         فعال
+
+                      </td>
+                      <td> <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+     <div class="dropdown">
+                          <button class="btn " type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-cus">حذف</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل الوصول</a></li>
+                            <li><a class="dropdown-item" href="#">تسجيل المغادرة</a></li>
+                            <li><a class="dropdown-item" href="#">تغيير الغرفة</a></li>
+                            <li><a class="dropdown-item" href="#">تمديد الإقامة</a></li>
+                            <li><a class="dropdown-item" href="#">إلغاء الحجز</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+                            <li><a class="dropdown-item" href="#">عرض الفاتورة</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة دفعة</a></li>
+                            <li><a class="dropdown-item" href="#">إرفاق مستند</a></li>
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start add customer -->
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="add-cus" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">إضافة نزيل جديد</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+      <form>
+<div class="row">
+    <div class="mb-3 col">
+    <label class="form-label">اسم النزيل</label>
+    <input type="text" class="form-control" placeholder="الرجاء إدخال الاسم">
+  </div>
+    <div class="mb-3 col">
+    <label class="form-label"> البريد الإلكتروني</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال البريد الإلكتروني">
+  </div>
+</div>
+<div class="row">
+      <div class="mb-3 col">
+    <label class="form-label">رقم الهاتف</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال رقم الهاتف" >
+  </div>
+      <div class="mb-3 col">
+    <label class="form-label">رقم النزيل</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال رقم النزيل" >
+  </div>
+</div>
+
+    <label class="form-label">التفاصيل</label>
+    <textarea name="" id="" class="form-control "></textarea>
+
+    <div class="mb-3">
+  <label for="formFile" class="form-label mt-3">تحميل صورة النزيل</label>
+  <input class="form-control " type="file" id="formFile">
+</div>
+    <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">إغلاق</button>
+          <button type="button" class="btn style-btn">حفظ البيانات</button>
+        </div>
+
+
+
+</form>
+        </div>
+ 
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Start edit customer -->
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="edit-cus" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">تعديل بيانات النزيل</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+      <form>
+<div class="row">
+    <div class="mb-3 col">
+    <label class="form-label">اسم النزيل</label>
+    <input type="text" class="form-control" placeholder="الرجاء إدخال الاسم" value="مراد العيسى">
+  </div>
+    <div class="mb-3 col">
+    <label class="form-label"> البريد الإلكتروني</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال البريد الإلكتروني" value="murad@example.com">
+  </div>
+</div>
+<div class="row">
+      <div class="mb-3 col">
+    <label class="form-label">رقم الهاتف</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال رقم الهاتف" value="243534436	" >
+  </div>
+      <div class="mb-3 col">
+    <label class="form-label">رقم النزيل</label>
+    <input type="email" class="form-control " placeholder="الرجاء إدخال رقم النزيل"  value="1">
+  </div>
+</div>
+
+    <label class="form-label">التفاصيل</label>
+    <textarea name="" id="" class="form-control "></textarea>
+
+    <div class="mb-3">
+  <label for="formFile" class="form-label mt-3">تحميل صورة النزيل</label>
+  <input class="form-control " type="file" id="formFile">
+</div>
+
+    <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">إغلاق</button>
+          <button type="button" class="btn style-btn">تعديل البيانات</button>
+        </div>
+
+</form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End edit customer -->
+
+      <!-- Start delete customer -->
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="delete-cus" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">حذف بيانات النزيل</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+      <form>
+
+
+<div class="alert alert-danger" >
+  هل أنت متأكد من عملية الحذف للنزيل
+</div>
+    <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">إغلاق</button>
+          <button type="button" class="btn  style-btn">حذف البيانات</button>
+        </div>
+
+
+</form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End delete customer -->
+   <div class="offcanvas offcanvas-end" tabindex="-1" id="users-online" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">النزلاء المتواجدون حاليًا</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="alert alert-success">قائمة النزلاء المسجلين حاليًا في الفندق</div>
+    <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>راما السلمو</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>أحمد الياسين </h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>محمد الموسى</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>سارة المصطفى</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>قصي الأحمد</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>منى السلو</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>سهام العلي</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       
+  
+    
+
+  </div>
+</div>
+  <script src="assets/js/datatables.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="./assets/js/charts.js"></script>
+
+  <script src="./assets/js/bootstrap.js"></script>
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>

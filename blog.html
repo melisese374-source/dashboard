@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة المستجدات</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="assets/css/bootstrap.css" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+    window.onload = function()
+    {
+      setTimeout(function () {
+              document.getElementById("loader").style.display = "none"
+
+      },1000);
+    };
+  </script>
+</head>
+
+<body>
+    <div class="" id="loader">
+    <img width="90" src="./assets/12-dots-scale-rotate.svg" alt="">
+
+  </div>
+  <div class="main-wrapper">
+    <nav class="fixed-top">
+      <header class="header d-flex justify-content-between">
+        <div class="right-header d-flex align-items-center gap-4">
+          <div class="logo d-none d-md-block">
+       <a href="/">إدارة فندق النخبة الملكية</a>          </div>
+          <div class="px-3">
+            <a href="#"><i class="fa-solid fa-bars-staggered active-users" id="sidebar-toggle"></i></a>
+          </div>
+          <form action="" class="d-none d-md-block">
+            <input type="text" class="form-control" placeholder="بحث سريع في الفندق ..." />
+          </form>
+        </div>
+        <div class="left-header d-flex align-items-center gap-4 px-3">
+          <div class="icons d-flex gap-4">
+            <a href="" class="position-relative comment"><i class="fa-solid fa-comment"></i></a>
+            <a href="" class="position-relative envelope"><i class="fa-solid fa-envelope"></i></a>
+            <a href="" class="position-relative bell"><i class="fa-solid fa-bell"></i></a>
+            <a href="" class="position-relative heart"><i class="fa-solid fa-heart"></i></a>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/profile1.png" alt="" />
+          </div>
+          <a data-bs-toggle="offcanvas" href="#users-online"><i class="fa-solid fa-bars-staggered active-users"></i></a>
+        </div>
+      </header>
+    </nav>
+    <div class="sidebar" id="sidebar">
+      <div class="profile">
+        <img width="90px" src="./assets/images/profile1.png" alt="" />
+        <h3>عليا عصفور</h3>
+      </div>
+      <ul class="sidebar-ul">
+        <li class="mb-2 active">
+          <i class="fa-solid fa-house fs-5"></i>
+          <a href="/" class="m-r-5">الصفحة الرئيسية</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-bed fs-5"></i>
+          <a href="" class="m-r-5">إدارة الغرف</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-calendar-check fs-5"></i>
+          <a href="" class="m-r-5">الحجوزات </a>
+        </li>
+              <li class="mb-2">
+<i class="fas fa-newspaper fs-5"></i>
+          <a href="./blog.html" class="m-r-5">المستجدات </a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-user-friends fs-5"></i>
+          <a href="./customers.html" class="m-r-5">النزلاء</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-credit-card fs-5"></i>
+          <a href="" class="m-r-5">المدفوعات والفواتير</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-user-tie fs-5"></i>
+          <a href="" class="m-r-5">الموظفون</a>
+        </li>
+    
+        <li class="mb-2">
+          <i class="fas fa-chart-line fs-5"></i>
+          <a href="" class="m-r-5">التقارير</a>
+        </li>
+        <li class="mb-2">
+          <i class="fas fa-cog fs-5"></i>
+          <a href="" class="m-r-5">الإعدادات</a>
+        </li>
+      </ul>
+    </div>
+    <div class="content p-2" id="content">
+      <div class="inner-content">
+        <div class="container-fluid">
+
+
+          <h4 class="text-center title-customer  ">كافة المستجدات <i class="fas fa-newspaper fs-3"></i>
+</i></h4>
+
+          <!-- Button trigger modal -->
+   <a href="./addpost.html">       <button type="button" class="btn btn-primary  my-3 btn-style" data-bs-toggle="modal"
+            data-bs-target="#add-cus">
+          إضافة خبر جديد
+          </button>
+</a>
+
+          <div class="row">
+
+            <div class="col">
+              <div class="card p-3">
+                <table id="example" class="table table-hover table-striped display">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col"> العنوان</th>
+                      <th scope="col">التاريخ</th>
+                      <th scope="col">الناشر</th>
+                      <th scope="col">النوع</th>
+                      <th scope="col">الحالة</th>
+                      <th scope="col">الصورة</th>
+                      <th scope="col">العمليات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">1</th>
+                      <td>افتتاح قسم جديد في الفندق</td>
+                      <td>2025-08-07</td>
+                      <td>إدارة الفندق</td>
+                      <td>إعلان</td>
+                      <td>
+                        <div style="width:10px; height: 10px;color: green;" class="spinner-grow " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                        فعال
+
+                      </td>
+            
+                      <td>
+                        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+                      </td>
+                      <td>
+                        <div class="dropdown">
+                          <button class="btn" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                                        	<i class="fa-solid fa-ellipsis-v"></i>
+
+                          </button>
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" data-bs-toggle="modal" href="#delete-blog">حذف الخبر</a></li>
+                            <li><a class="dropdown-item" href="#">التفاصيل</a></li>
+                            <li><a class="dropdown-item"  data-bs-toggle="modal" href="#edit-cus">تعديل</a></li>
+                            <li><a class="dropdown-item" href="#">إضافة ملاحظة</a></li>
+   
+                          </ul>
+
+                        </div>
+                      </td>
+                    </tr>
+                    
+
+                  </tbody>
+                  
+                  
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+      <!-- Start delete customer -->
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="delete-blog" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">حذف بيانات الخبر</h1>
+          <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+      <form>
+
+
+<div class="alert alert-danger" >
+  هل أنت متأكد من عملية الحذف للخبر
+</div>
+    <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">إغلاق</button>
+          <button type="button" class="btn  style-btn">حذف البيانات</button>
+        </div>
+
+
+</form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End delete customer -->
+   <div class="offcanvas offcanvas-end" tabindex="-1" id="users-online" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel">النزلاء المتواجدون حاليًا</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="alert alert-success">قائمة النزلاء المسجلين حاليًا في الفندق</div>
+    <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>راما السلمو</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>أحمد الياسين </h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>محمد الموسى</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>سارة المصطفى</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>قصي الأحمد</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>منى السلو</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       <div class="item-side-menu mb-3 ">
+      <div class="avatar-info ">
+        <div style="width:10px; height: 10px;color: green;" class="spinner-grow now " role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+        <img class="rounded-circle" width="50" src="./assets/images/profile2.jpg" alt="">
+        <h4>سهام العلي</h4>
+      </div>
+      <div class="concat-info">
+        <i class="fab fa-whatsapp whatsapp-icon fs-3"></i>
+        <i class="fab fa-instagram instagram-icon fs-3"></i>
+
+
+      </div>
+    </div>
+       
+  
+    
+
+  </div>
+</div>
+  <script src="./assets/js/datatables.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="./assets/js/charts.js"></script>
+
+  <script src="./assets/js/bootstrap.js"></script>
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>
